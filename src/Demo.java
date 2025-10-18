@@ -1,18 +1,16 @@
-import editor.Editor;
-import listeners.EmailNotificationListener;
-import listeners.LogOpenListener;
+import newsletter.*;
+import java.util.Set;
 
 public class Demo {
     public static void main(String[] args) {
-        Editor editor = new Editor();
-        editor.events.subscribe("open", new LogOpenListener("/path/to/log/file.txt"));
-        editor.events.subscribe("save", new EmailNotificationListener("admin@example.com"));
+        NewsLetterManager manager = new NewsLetterManager();
 
-        try {
-            editor.openFile("test.txt");
-            editor.saveFile();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        manager.subscribe(new UserSubscriber("Rafael", Set.of("Java", "Design")));
+        manager.subscribe(new UserSubscriber("Ana", Set.of("Python")));
+        manager.subscribe(new UserSubscriber("Carlos", Set.of("Java", "Design")));
+
+        manager.publish("Java", "Edicao #1: Novidades do Java 21!");
+        manager.publish("Python", "Edicao #2: Inteligencia Artificial com Python!");
+        manager.publish("Design", "Edicao #3: Principios de Design Patterns!");
     }
 }
